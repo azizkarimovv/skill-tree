@@ -1,0 +1,465 @@
+/* ============================================================
+   SKILL TREE — style.css
+   Dark modern theme. CSS variables make it easy to retheme.
+   ============================================================ */
+
+/* ── Reset & base ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0a0f1e;
+  --surface:   #111827;
+  --surface2:  #1a2332;
+  --border:    #1e2d40;
+  --text:      #e2e8f0;
+  --text-muted:#8899aa;
+  --radius:    14px;
+  --radius-sm: 8px;
+  --gap:       16px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Screens (SPA routing) ─────────────────────────────────── */
+.screen       { display: none; }
+.screen.active{ display: block; animation: fadeIn .25s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; } }
+
+/* ── HOME HEADER ───────────────────────────────────────────── */
+.home-header {
+  text-align: center;
+  padding: 56px 24px 32px;
+}
+
+.header-badge {
+  display: inline-block;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.home-header h1 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* ── PATH GRID ─────────────────────────────────────────────── */
+.path-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--gap);
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px 32px;
+}
+
+.path-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.path-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0;
+  transition: opacity .2s;
+  pointer-events: none;
+}
+
+.path-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--c);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--c) 20%, transparent);
+}
+
+.path-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.path-icon { font-size: 2.6rem; line-height: 1; flex-shrink: 0; }
+
+.path-meta h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--c);
+  margin-bottom: 4px;
+}
+
+.path-meta p { color: var(--text-muted); font-size: .9rem; }
+
+/* ── PROGRESS BAR ──────────────────────────────────────────── */
+.path-progress { margin-bottom: 20px; }
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: .78rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  height: 5px;
+  background: var(--surface2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width .5s ease;
+}
+
+.path-card-footer {
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--c);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arrow { transition: transform .2s; }
+.path-card:hover .arrow { transform: translateX(4px); }
+
+/* ── INTERSECTION HINT ─────────────────────────────────────── */
+.intersection-hint {
+  text-align: center;
+  padding: 0 24px 56px;
+  color: var(--text-muted);
+  font-size: .9rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.tag {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+}
+.bio-tag  { background: rgba(34,197,94,.15);  color: #22c55e; }
+.prog-tag { background: rgba(59,130,246,.15); color: #3b82f6; }
+.fin-tag  { background: rgba(245,158,11,.15); color: #f59e0b; }
+
+/* ── ROADMAP TOPBAR ────────────────────────────────────────── */
+.roadmap-topbar {
+  padding: 24px 24px 20px;
+  border-bottom: 1px solid color-mix(in srgb, var(--c) 30%, var(--border));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+#btn-back {
+  align-self: flex-start;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: .88rem;
+  font-family: inherit;
+  transition: border-color .2s, color .2s;
+}
+#btn-back:hover { border-color: var(--c); color: var(--c); }
+
+.roadmap-title-area {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.roadmap-big-icon { font-size: 2.8rem; line-height: 1; flex-shrink: 0; }
+
+.roadmap-title-area h2 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--c);
+  margin-bottom: 4px;
+}
+
+.roadmap-title-area p {
+  color: var(--text-muted);
+  font-size: .92rem;
+}
+
+/* ── ROADMAP NODES ─────────────────────────────────────────── */
+.roadmap-nodes {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── SINGLE NODE ───────────────────────────────────────────── */
+.node {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color .2s;
+}
+
+.node--boss {
+  border-color: #f59e0b55;
+  background: color-mix(in srgb, #f59e0b 4%, var(--surface));
+}
+
+.node--done { border-color: #22c55e44; }
+
+.node-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  cursor: pointer;
+  user-select: none;
+}
+.node-header:hover { background: rgba(255,255,255,.02); }
+
+.node-num {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 2px solid;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: .9rem;
+  flex-shrink: 0;
+  transition: background .2s, color .2s;
+}
+
+.node-header-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.node-level {
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.node-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.chevron {
+  color: var(--text-muted);
+  font-size: .75rem;
+  flex-shrink: 0;
+}
+
+/* ── NODE BODY (expanded) ──────────────────────────────────── */
+.node-body {
+  padding: 0 20px 20px;
+  border-top: 1px solid var(--border);
+  animation: expandIn .2s ease;
+}
+
+@keyframes expandIn { from { opacity: 0; } to { opacity: 1; } }
+
+.node-desc {
+  color: var(--text-muted);
+  font-size: .92rem;
+  line-height: 1.7;
+  padding-top: 16px;
+  margin-bottom: 16px;
+}
+
+.key-ideas, .resources { margin-bottom: 16px; }
+
+.key-ideas strong, .resources strong {
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.key-ideas ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.key-ideas li {
+  padding-left: 16px;
+  position: relative;
+  font-size: .9rem;
+  color: var(--text);
+}
+.key-ideas li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+
+/* ── RESOURCE LINKS ────────────────────────────────────────── */
+.resource-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resource-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--text);
+  font-size: .88rem;
+  transition: border-color .2s, background .2s;
+  flex: 1;
+}
+.resource-link:hover { border-color: #334155; background: #1e2d40; }
+
+.res-icon { font-size: 1rem; flex-shrink: 0; }
+
+.resource-link span:nth-child(2) { flex: 1; }
+
+.res-badge {
+  font-size: .68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.type-video       .res-badge { background: rgba(239,68,68,.15);  color: #ef4444; }
+.type-lesson      .res-badge { background: rgba(59,130,246,.15); color: #3b82f6; }
+.type-interactive .res-badge { background: rgba(168,85,247,.15); color: #a855f7; }
+.type-tool        .res-badge { background: rgba(34,197,94,.15);  color: #22c55e; }
+
+/* ── COMPLETE BUTTON ───────────────────────────────────────── */
+.complete-btn {
+  margin-top: 16px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--c);
+  background: transparent;
+  color: var(--c);
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.complete-btn:hover      { background: var(--c); color: #000; }
+.complete-btn--done      { background: var(--c); color: #000; }
+.complete-btn--done:hover{ opacity: .8; }
+
+/* ── BRIDGE SECTION ────────────────────────────────────────── */
+.bridge-section {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px 56px;
+}
+
+.bridge-heading {
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: 12px;
+}
+
+.bridge-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bridge-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color .2s, transform .15s;
+}
+.bridge-card:hover {
+  border-color: var(--bc);
+  transform: translateX(4px);
+}
+
+.bridge-emoji { font-size: 1.6rem; flex-shrink: 0; }
+
+.bridge-text { flex: 1; }
+.bridge-text strong { display: block; color: var(--bc); font-size: .95rem; }
+.bridge-text p      { color: var(--text-muted); font-size: .82rem; margin-top: 2px; }
+
+.bridge-arrow { color: var(--text-muted); font-size: 1.1rem; }
+
+/* ── RESPONSIVE ────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .home-header h1 { font-size: 1.9rem; }
+  .path-grid { padding: 0 12px 24px; }
+  .roadmap-nodes, .bridge-section { padding-left: 12px; padding-right: 12px; }
+}

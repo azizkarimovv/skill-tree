@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Tree 🌱</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- SCREEN 1: Path Selection -->
+        <div id="screen-home" class="screen active">
+            <header class="home-header">
+                <div class="header-badge">🌱 Skill Tree</div>
+                <h1>Choose Your Path</h1>
+                <p class="subtitle">Each path leads somewhere extraordinary.<br>Pick one to begin — or explore all three.</p>
+            </header>
+            <div class="path-grid" id="path-grid">
+                <!-- Cards injected by JS -->
+            </div>
+            <div class="intersection-hint">
+                💡 All three paths eventually meet at:
+                <span class="tag bio-tag">Computational Biology</span>
+                <span class="tag prog-tag">BioTech</span>
+                <span class="tag fin-tag">FinTech</span>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: Roadmap -->
+        <div id="screen-roadmap" class="screen">
+            <div class="roadmap-topbar" id="roadmap-topbar">
+                <button id="btn-back" onclick="goHome()">← Back</button>
+                <div class="roadmap-title-area">
+                    <span id="roadmap-icon" class="roadmap-big-icon"></span>
+                    <div>
+                        <h2 id="roadmap-title"></h2>
+                        <p id="roadmap-description"></p>
+                    </div>
+                </div>
+            </div>
+            <div id="roadmap-nodes" class="roadmap-nodes">
+                <!-- Nodes injected by JS -->
+            </div>
+            <div id="bridge-section" class="bridge-section">
+                <!-- Bridge cards injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
